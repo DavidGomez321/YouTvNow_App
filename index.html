@@ -1,14 +1,197 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./styles/app.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./styles/app.css" />
     <title>YouTvNow</title>
 </head>
+
 <body>
-    <h1>YouTvNow</h1>
+    <!-- PARTE DEL HEADER & BARRA PARA BUSCAR -->
+    <header id="header" class="header-container">
+        <span class="header-arrow inactive">
+            < </span>
+                <h1 class="headerTitleMain">YouTvNow</h1>
+                <h1 class="header-title header-title--categoryView inactive"></h1>
+                <div class="nav_section">
+                    <form class="searchbar" role="search">
+                        <input type="text" id="search" placeholder="Search for a movie or series..." />
+                        <button type="submit" id="searchBtn">🔍</button>
+                    </form>
+                </div>
+    </header>
+
+
+
+
+    <!-- VISTA TENDENCIA & SCROLL HORIZONTAL PELICULAS -->
+
+    <section id="trendSection">
+        <div class="trend_movies_header">
+            <h2 class="trend_text">Peliculas...</h2>
+            <button class="trend_movies_info">Ver Mas...</button>
+        </div>
+        <article class="trend_movieList_container">
+            <!--       <div class="movie-container-trend">
+                <img class="movie-img" src="https://m.media-amazon.com/images/I/81DDs5Mwj-L.jpg" alt="Pelicula">
+            </div> -->
+        </article>
+    </section>
+
+    <!-- VISTA TENDENCIA & SCROLL HORIZONTAL SERIES -->
+
+    <section id="trendSectionTv">
+        <div class="trend_movies_headerTv">
+            <h2 class="trend_textTv">Series del momento...</h2>
+            <button class="trend_movies_infoTv">Ver Mas...</button>
+        </div>
+        <article class="trend_TvList_container">
+            <!--       <div class="movie-container-trend">
+                <img class="movie-img" src="https://m.media-amazon.com/images/I/81DDs5Mwj-L.jpg" alt="Pelicula">
+            </div> -->
+        </article>
+    </section>
+
+    <!-- VISTA DE CATEGORIAS -->
+
+    <section id="categorySection">
+        <h2 class="category_text">Categorias</h2>
+
+        <article class="category_movies">
+            <!--<div class="category_item">
+                <h3 id="id28" class="item_title">Test</h3>
+            </div>
+        </article> -->
+    </section>
+
+    <!-- PARTE FINAL CON SCROLL VERTICAL -->
+
+    <section id="randomList" class="randomList_container">
+        <div class="movie-container-scroll">
+            <img class="movie-img" src="https://m.media-amazon.com/images/I/712liMa2qdL._UF894,1000_QL80_.jpg"
+                alt="Pelicula" class="movie-img-scroll">
+        </div>
+        <div class="movie-container-scroll">
+            <img class="movie-img" src="https://m.media-amazon.com/images/I/712liMa2qdL._UF894,1000_QL80_.jpg"
+                alt="Pelicula" class="movie-img-scroll">
+        </div>
+    </section>
+
+    <section id="movieDetail" class="movieDetail-container inactive">
+        <h2 class="movieDetail-title">Taxi Driver</h1>
+            <span class="movieDetail-score">7.6</span>
+            <p class="movieDetail-description">
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Quasi placeat, illum voluptatem similique velit
+                impedit in consequatur autem labore veniam ipsa, asperiores minus amet tenetur voluptates illo
+                consequuntur? Voluptatum, ut!
+            </p>
+
+            <article class="categories-list">
+                <div class="category_item2">
+                    <h3 id="id28" class="item_title2">Romance</h3>
+                </div>
+
+                <div class="ccategory_item2">
+                    <h3 id="id16" class="item_title2">Drama</h3>
+                </div>
+
+                <div class="category_item2">
+                    <h3 id="id14" class="item_title2">Acción</h3>
+                </div>
+            </article>
+
+            <article class="relatedMovies-container">
+                <h2 class="relatedMovies-title">Películas similares</h2>
+
+                <div class="relatedMovies-scrollContainer">
+                    <div class="movie-container">
+                        <img src="https://image.tmdb.org/t/p/w300/adOzdWS35KAo21r9R4BuFCkLer6.jpg" class="movie-img"
+                            alt="Nombre de la película" />
+                    </div>
+
+                    <div class="movie-container">
+                        <img src="https://image.tmdb.org/t/p/w300/adOzdWS35KAo21r9R4BuFCkLer6.jpg" class="movie-img"
+                            alt="Nombre de la película" />
+                    </div>
+
+                    <div class="movie-container">
+                        <img src="https://image.tmdb.org/t/p/w300/adOzdWS35KAo21r9R4BuFCkLer6.jpg" class="movie-img"
+                            alt="Nombre de la película" />
+                    </div>
+                    <div class="movie-container">
+                        <img src="https://image.tmdb.org/t/p/w300/adOzdWS35KAo21r9R4BuFCkLer6.jpg" class="movie-img"
+                            alt="Nombre de la película" />
+                    </div>
+                </div>
+            </article>
+    </section>
+    <!-- VISTA DETALLADA DE PELICULAS NEWS -->
+
+    <!-- FOOTER -->
+
+    <footer>Hecho con amor y odio DaVID</footer>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <script src="./src/secret.js"></script>
+    <script src="./src/nodes.js"></script>
     <script src="./src/main.js"></script>
+    <script src="./src/navigation.js"></script>
 </body>
-</html> 
+
+</html>
+
+
+
+
+<!-- VISTA DETALLADA DE PELICULAS 
+    <div class="movieDetail-center-detailAndRelated inactive">
+        <section id="movieDetail_section" class="movieDetail_section">
+
+            <h1 class="movieDetail-text">EXAMPLE MOVIE</h1>
+            <span class="movieScore">1.0</span>
+            <p class="movieDesc"> Lorem ipsum dolor sit amet consectetur adipisicing elit. Vitae voluptate vero quis
+                corporis officiis minus laborum dolorium. Placeat ducimus modi eum, ut doloribus quia odio aliquid,
+                repellendus quae voluptas tenetur!</p>
+
+            <article class="category_movies">
+                <div class="category-list">
+
+                    <div class="category_item">
+                        <h3 class="item_tile">Accion</h3>
+                    </div>
+
+                    <div class="category_item">
+                        <h3 class="item_tile">Aventura</h3>
+                    </div>
+
+                    <div class="category_item">
+                        <h3 class="item_tile">Romance</h3>
+                    </div>
+                </div>
+            </article>
+
+            <article class="relatedMovies-container">
+                <h2 class="relatedMovies-text">Peliculas Relacionadas</h2>
+                <div class="relatedMovies-scrollContainer">
+                    <div class="movie-container">
+                        <img class="movie-img"
+                            src="https://m.media-amazon.com/images/I/712liMa2qdL._UF894,1000_QL80_.jpg" alt="Pelicula">
+                    </div>
+
+                    <div class="movie-container">
+                        <img class="movie-img"
+                            src="https://m.media-amazon.com/images/I/712liMa2qdL._UF894,1000_QL80_.jpg" alt="Pelicula">
+                    </div>
+                    <div class="movie-container">
+                        <img class="movie-img"
+                            src="https://m.media-amazon.com/images/I/712liMa2qdL._UF894,1000_QL80_.jpg" alt="Pelicula">
+                    </div>
+                    <div class="movie-container">
+                        <img class="movie-img"
+                            src="https://m.media-amazon.com/images/I/712liMa2qdL._UF894,1000_QL80_.jpg" alt="Pelicula">
+                    </div>
+                </div>
+            </article>
+        </section>
+    </div>  -->
