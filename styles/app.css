@@ -71,7 +71,8 @@ button {
 }
 
 /* Compartidos */
-.header-container {
+.header-container,
+.liked-container {
   padding: 20px;
 }
 
@@ -88,7 +89,39 @@ footer {
   border-radius: 10px;
   width: 200px;
   min-height: 300px;
+  position: relative;
+  z-index: 1;
 }
+
+.mediaBtn {
+  position: absolute;
+  width: 35px;
+  height: 35px;
+  padding: 0%;
+  margin: 0%;
+  top: 10px;
+  left: 10px;
+  z-index: 10;
+  border-radius: 50%;
+}
+
+.mediaBtn.mediaBtnliked::before {
+  content: "♥";
+}
+
+.mediaBtn::before {
+  content: "♡";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 1.5rem;
+  color: var(--secondary-color);
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+
 
 /* Header */
 .header-container {
@@ -136,6 +169,23 @@ footer {
   color: var(--secondary-color);
 }
 
+.select-section{
+  display: flex;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.selectLenguaje{
+  margin-left: auto;
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 1rem;
+  background-color: var(--secondary-color);
+  color: var(--text-color);
+  border: none;
+  cursor: pointer;
+}
+
 .searchbar {
   display: flex;
   align-self: center;
@@ -165,7 +215,8 @@ footer {
 
 /* Trend */
 
-.trend_movies_header {
+.trend_movies_header,
+.liked-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -179,7 +230,9 @@ footer {
   margin: 8px;
 }
 
-.trend_text .trend_textTv {
+.trend_text,
+.trend_textTv,
+.liked-title {
   margin: 10px 0 10px 10px;
   font-weight: var(--font-weight-title2);
 }
@@ -200,7 +253,8 @@ footer {
   font-weight: var(--font-weight-text2);
 }
 
-.trend_movieList_container {
+.trend_movieList_container,
+.liked-movieList {
   display: flex;
   gap: 5px;
   overflow-x: auto;
@@ -208,9 +262,21 @@ footer {
   padding: 20px 0;
   margin: 8px;
   cursor: pointer;
+  align-items: flex-start;
 }
 
-.trend_TvList_container {
+.movie-container-trend {
+  position: relative;
+  display: flex;
+  flex-direction: column; /* Imagen arriba, botón abajo o encima */
+  align-items: center;
+  width: 200px; /* Igual que la imagen */
+  height: 320px; /* Imagen + espacio para el botón */
+  margin: 10px 5px;
+}
+
+.trend_TvList_container,
+.liked-movieList {
   display: flex;
   gap: 5px;
   overflow-x: auto;
@@ -425,12 +491,17 @@ footer {
 }
 
 .relatedMovies-scrollContainer {
-  position: absolute;
-  overflow-x: scroll;
+  display: flex;
+  gap: 16px;                
+  overflow-x: auto;
   overflow-y: hidden;
+  align-items: flex-start;
+  position: relative;      
   white-space: nowrap;
-  width: calc(100vw - 24px);
   padding-bottom: 16px;
+  background: transparent; 
+  width: calc(100vw - 24px);
+  height: 200px;
 }
 
 .relatedMovies-scrollContainer .movie-container {

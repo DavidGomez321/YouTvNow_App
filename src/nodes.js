@@ -7,6 +7,7 @@ const trendMovieSection = $("#trendSection");
 const trendTvSection = $("#trendSectionTv");
 const categorySection = $("#categorySection");
 const movieDetailSection = $("#movieDetail");
+const likedMoviesSection = $("#liked");
 
 // Lists / Containers
 const navSection = $(".nav_section");
@@ -15,9 +16,13 @@ const trendTvListContainer = $(".trend_TvList_container");
 const categoryMovies = $(".category_movies");
 const relatedMoviesScrollContainer = $(".relatedMovies-scrollContainer");
 const randomListContainer = $("#randomList");
+const mediaMainContainer = $(".movie-container-trend");
+const likedContainer = $(".liked-movieList");
 
 // Elements
 const searchForm = $(".searchbar");
+const lenguajeSelector = $(".select-section");
+const lenguajeOptions = $(".selectLenguaje");
 const searchInput = $("#search");
 const searchButton = $("#searchBtn")
 const arrowBtn = $(".header-arrow");

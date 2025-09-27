@@ -10,7 +10,41 @@ const api = axios.create({
     }
 });
 
-// Utils
+function likedMovieList() {
+    let item = JSON.parse(localStorage.getItem('megustaMovies'));
+    let movies;
+    if (item) {
+        movies = item;
+    } else {
+        movies = {};
+    }
+    return movies;
+}
+
+function likeMovie(mediaElement) {
+    const likedMovies = likedMovieList();
+
+    if (likedMovies[mediaElement.id]) {
+        likedMovies[mediaElement.id] = undefined;
+    } else {
+        likedMovies[mediaElement.id] = mediaElement;
+    }
+    localStorage.setItem('megustaMovies', JSON.stringify(likedMovies));
+}
+// Utils y creators
+
+function languajeChange(lenguage) {
+    api.defaults.params['language'] = lenguage;
+}
+
+lenguajeOptions.addEventListener('change', (e) => {
+    languajeChange(e.target.value);
+    getTrendMoviesPreview();
+    getTrendTvPreview();
+    getCategoriesPreview();
+    getlikedMovies();
+    getCategoriesPreview();
+});
 
 const lazyLoader = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -37,21 +71,32 @@ function createMedia
         mediaImg.setAttribute('alt', mediaElement.title);
         mediaImg.setAttribute(lazyLoader ? 'data-img' : 'src',
             "https://image.tmdb.org/t/p/w200" + mediaElement.poster_path);
+        mediaImg.addEventListener('click', () => {
+            location.hash = '#movie=' + mediaElement.id;
+        });
 
-        //mediaImg.addEventListener('error', () =>{
-        // mediaContainer.classList.add('display:none');
-        //})
 
+        const mediaBtn = document.createElement("button");
+        mediaBtn.classList.add("mediaBtn");
+        if (likedMovieList()[mediaElement.id]) {
+            mediaBtn.classList.add('mediaBtnliked');
+        }
+        mediaBtn.addEventListener('click', () => {
+            mediaBtn.classList.toggle('mediaBtnliked');
+            likeMovie(mediaElement);
+            getlikedMovies();
+        })
 
         if (uselazyLoader) {
             lazyLoader.observe(mediaImg);
         }
 
-        container.appendChild(mediaImg);
-        mediaImg.addEventListener('click', () => {
-            location.hash = '#movie=' + mediaElement.id;
-        });
+
+        mediaContainer.appendChild(mediaImg);
+        mediaContainer.appendChild(mediaBtn);
+        container.appendChild(mediaContainer);
     });
+
 }
 
 function createCategory(category, container) {
@@ -166,10 +211,10 @@ function getPageMoviesSearch(query) {
 
         const pageIsNotMax = (page < maxPage);
 
-        console.log('Scroll event fired!', {
-            scrollTop, scrollHeight,
-            clientHeight, scrollComplete, pageIsNotMax
-        });
+        //console.log('Scroll event fired!', {
+        //scrollTop, scrollHeight,
+        //clientHeight, scrollComplete, pageIsNotMax
+        //});
 
         if (scrollComplete && pageIsNotMax) {
             page++;
@@ -203,10 +248,10 @@ async function getPageMovies() {
 
     const pageIsNotMax = (page < maxPage);
 
-    console.log('Scroll event fired!', {
-        scrollTop, scrollHeight,
-        clientHeight, scrollComplete, pageIsNotMax
-    });
+    //console.log('Scroll event fired!', {
+    //scrollTop, scrollHeight,
+    //clientHeight, scrollComplete, pageIsNotMax
+    // });
 
     if (scrollComplete && pageIsNotMax) {
         page++;
@@ -268,8 +313,6 @@ async function getSeriesId(id) {
 }
 
 
-
-
 async function getRelatedMovies(id) {
     const { data } = await api(`movie/${id}/recommendations`);
     const relatedMovies = data.results;
@@ -282,6 +325,14 @@ async function getRelatedTv(id) {
     const relatedMovies = data.results;
 
     createMedia(relatedMovies, relatedMoviesScrollContainer, { uselazyLoader: true, clean: true });
+}
+
+function getlikedMovies() {
+    const likedMovies = likedMovieList();
+    const moviesArray = Object.values(likedMovies);
+
+    createMedia(moviesArray, likedContainer, { uselazyLoader: true, clean: true });
+    console.log(likedMovies);
 }
 
 getCategoriesPreview();

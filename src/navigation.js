@@ -49,7 +49,7 @@ function navigator() {
     document.body.scrollTop = 0;
     document.documentElement.scrollTop = 0;
 
-    console.log ('Infinete scroll:', infiniteScroll)
+    console.log('Infinete scroll:', infiniteScroll)
     if (infiniteScroll) {
         window.addEventListener('scroll', infiniteScroll);
     }
@@ -66,12 +66,20 @@ function homePage() {
     headerTitle.classList.remove('inactive');
     headerTitleCategoryView.classList.add('inactive');
     searchForm.classList.remove('inactive');
+    lenguajeSelector.classList.remove('inactive');
 
     trendMovieSection.classList.remove('inactive');
     trendTvSection.classList.remove('inactive');
     categorySection.classList.remove('inactive');
     randomListContainer.classList.remove('inactive');
     movieDetailSection.classList.add('inactive');
+
+    const childrenLiked = Array.from(likedContainer.children);
+    if(!childrenLiked.length){
+        likedMoviesSection.classList.add('inactive');
+    } else{
+        likedMoviesSection.classList.remove('inactive');
+    }
 
 
 
@@ -81,7 +89,10 @@ function homePage() {
         getTrendTvPreview();
     }
 
+
+
     infiniteScroll = getPageMovies;
+    getlikedMovies();
 }
 
 function categoryPage() {
@@ -97,8 +108,11 @@ function categoryPage() {
     searchForm.classList.add('inactive');
 
     trendMovieSection.classList.add('inactive');
+
     trendTvSection.classList.add('inactive');
     categorySection.classList.add('inactive');
+    likedMoviesSection.classList.add('inactive');
+    lenguajeSelector.classList.add('inactive');
     randomListContainer.classList.remove('inactive');
     movieDetailSection.classList.add('inactive');
 
@@ -125,7 +139,9 @@ function MovieDetailsPage() {
     searchForm.classList.add('inactive');
 
     trendMovieSection.classList.add('inactive');
+    lenguajeSelector.classList.add('inactive');
     trendTvSection.classList.add('inactive');
+    likedMoviesSection.classList.add('inactive');
     categorySection.classList.add('inactive');
     randomListContainer.classList.add('inactive');
     movieDetailSection.classList.remove('inactive');
@@ -152,7 +168,9 @@ function searchPage() {
     searchForm.classList.remove('inactive');
 
     trendMovieSection.classList.add('inactive');
+    lenguajeSelector.classList.add('inactive');
     trendTvSection.classList.add('inactive');
+    likedMoviesSection.classList.add('inactive');
     categorySection.classList.add('inactive');
     randomListContainer.classList.remove('inactive');
     movieDetailSection.classList.add('inactive');
@@ -177,8 +195,10 @@ function trendsPage() {
     searchForm.classList.add('inactive');
 
     trendMovieSection.classList.add('inactive');
+    lenguajeSelector.classList.add('inactive');
     trendTvSection.classList.add('inactive');
     categorySection.classList.add('inactive');
+    likedMoviesSection.classList.add('inactive');
     randomListContainer.classList.remove('inactive');
     movieDetailSection.classList.add('inactive');
 
